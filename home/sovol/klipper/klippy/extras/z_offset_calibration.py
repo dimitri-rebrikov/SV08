@@ -3,16 +3,15 @@
 # Copyright (C) 2024-2025 Sovol3d <info@sovol3d.com>
 #
 # This file may be distributed under the terms of the GNU GPLv3 license.
-from . import probe, probe_eddy_current, manual_probe
-import math
-import configparser
+import random
 
 class ZoffsetCalibration:
     def __init__(self, config):
         self.printer = config.get_printer()
         self.config = config
-        x_pos_endstop, y_pos_endstop = config.getfloatlist("endstop_xy_position", count=2)
-        self.endstop_x_pos, self.endstop_y_pos = x_pos_endstop, y_pos_endstop
+        base_endstop_x, base_endstop_y = config.getfloatlist("endstop_xy_position", count=2)
+        self.endstop_x_pos = base_endstop_x + random.uniform(-10, 10)
+        self.endstop_y_pos = base_endstop_y + random.uniform(-10, 0)
         self.z_hop = config.getfloat("z_hop", default=2.0)
         self.z_hop_speed = config.getfloat('z_hop_speed', 5., above=0.)
         self.zconfig = config.getsection('stepper_z')
