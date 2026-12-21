@@ -27,6 +27,16 @@ Diff gegen den Hersteller ist Commit 1 → 3, der reine Kit-Diff ist 1 → 2.
   - Fehlerpfad: vor dem `raise` nach 10 Taps fährt der Kopf auf Z10 zurück
   - als Patch: `patches/z_offset_calibration-z10.patch`
 
+## MCU-Firmware
+
+`firmware/SV08_klipper_2.4.9-eddy.bin` — Kit-Stick `2.Firmware/SV08 klipper.bin`
+(31.976 B, Juni 2025, sha256 `dfbe7997…cabb1`), Stand 2.4.9-eddy.
+
+Laut Kit-Handbuch (S. 19/28) ist dasselbe Image für Mainboard und Toolhead gedacht
+(„common to both the motherboard and the adapter board"), geflasht per ST-LINK.
+Das Repo selbst bringt nur ein älteres `home/sovol/klipper/out/klipper.bin` (35.988 B,
+2024-11-11, vor dem Eddy-Kit) mit; im 2.5.0-RAR ist die gleichnamige Datei 0 Bytes.
+
 ## Nicht im Repo
 
 `KlipperScreen.conf` (enthält `moonraker_api_key`), `printer-backup.cfg`, `*.bak-*`,
