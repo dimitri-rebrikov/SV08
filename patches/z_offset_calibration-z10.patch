@@ -1,0 +1,15 @@
+diff --git a/home/sovol/klipper/klippy/extras/z_offset_calibration.py b/home/sovol/klipper/klippy/extras/z_offset_calibration.py
+--- a/home/sovol/klipper/klippy/extras/z_offset_calibration.py
++++ b/home/sovol/klipper/klippy/extras/z_offset_calibration.py
+@@ -81,6 +81,11 @@
+         reprobe_cnt = 1
+         while True:
+             if(reprobe_cnt >= 10):
++                pos = self.toolhead.get_position()
++                pos[2] = 0.
++                self.toolhead.set_position(pos, homing_axes=(0, 1, 2))
++                self.toolhead.manual_move([None, None, 10.], self.z_hop_speed)
++                self.toolhead.wait_moves()
+                 self.gcode.run_script_from_command('M117 Tip code: 109')
+                 raise gcmd.error('ZoffsetCalibration: Toolhead probe more than ten times.')
+             ## perform z hop
